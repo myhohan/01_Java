@@ -4,7 +4,7 @@ public class PracticeRun {
 
 	public static void main(String[] args) {
 		PracticeService IAO = new PracticeService();
-		IAO.practice4();
+		IAO.practice5();
 				
 
 	}
