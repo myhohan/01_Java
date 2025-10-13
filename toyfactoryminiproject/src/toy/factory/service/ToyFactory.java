@@ -137,6 +137,7 @@ public class ToyFactory {
 	public void toySearch() {
 		System.out.println("<전체 장난감 목록>");
 		int index = 1;
+		
 		for (Toy toy : toySet) {
 			System.out.println(index + ". " + toy);
 			index++;
@@ -209,6 +210,9 @@ public class ToyFactory {
 		// Set 을 List 로 변환할 때 () 안에 Set 변수명 넣어주면 됨
 		List<Toy> toyListSortedByDate = new ArrayList<Toy>(toySet);
 		// Toy 객체 getManufactureDate 기준으로 정렬하겠다.
+		// :: ( 이중 콜론 ) 메서드 참조를 나타내는 연산자
+		// 메서드 참조는 기존에 존재하는 메서드를 호출하는 것 외에 다른 작업을 하지 않을 때,
+		// 불필요한 매개변수를 생략하고 메서드의 이름만을 참조하여 코드를 간략하게 사용 가능.
 		toyListSortedByDate.sort(Comparator.comparing(Toy::getManufactureDate));
 		int index = 1;
 		for (Toy toy : toyListSortedByDate) {
@@ -253,7 +257,7 @@ public class ToyFactory {
 	// 네비게이터 : 한명호
 	// 드라이버 : 안다솔
 	// 재료 추가하기
-	public void addMaterial() throws Exception {
+	public void addMaterial() {
 		System.out.println("<재료 추가>");
 		System.out.println("---현재 등록된 재료---");
 		for (Entry<Integer, String> entry : materialMap.entrySet()) {
@@ -283,7 +287,7 @@ public class ToyFactory {
 	// 네비게이터 : 안다솔
 	// 드라이버 : 한명호
 	// 재료명으로 재료 삭제하기
-	public void removeMaterialByName() throws Exception {
+	public void removeMaterialByName() {
 		System.out.println("<재료 삭제>");
 		System.out.println("---현재 등록된 재료---");
 		for (Entry<Integer, String> entry : materialMap.entrySet()) {
@@ -306,3 +310,6 @@ public class ToyFactory {
 		}
 	}
 }
+
+
+
